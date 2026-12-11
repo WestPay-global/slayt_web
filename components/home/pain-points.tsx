@@ -1,64 +1,46 @@
-"use client";
+import { Reveal } from "./motion";
+import { Eyebrow, Script, SectionTitle } from "./primitives";
 
-import { motion } from "framer-motion";
-import { Timer, Swords, Gift } from "lucide-react";
-import SectionHeading from "@/components/section-heading";
-
-const cards = [
-  {
-    icon: Timer,
-    title: "You feel like a broken record.",
-    description:
-      '"Clean your room", "Do your homework", "Brush your teeth" \u2014 again and again.',
-  },
-  {
-    icon: Swords,
-    title: "Every simple task turns into a battle",
-    description: "You\u2019re tired of being the bad guy.",
-  },
-  {
-    icon: Gift,
-    title: "Rewards stop working",
-    description: "Motivation disappears as soon as you stop pushing.",
-  },
+const pains = [
+    { icon: "/home/icon-repeat.svg", text: "“You feel like a broken record.”", bg: "bg-surface-tint-blue" },
+    {
+        icon: "/home/icon-flame.svg",
+        text: "“Every simple task turns into a battle.”",
+        bg: "bg-surface-tint-teal",
+    },
+    { icon: "/home/icon-gift.svg", text: "“Rewards stop working.”", bg: "bg-surface-tint-blue" },
 ];
 
 export default function PainPoints() {
-  return (
-    <section className="bg-background py-16 px-6 border border-b-1">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          title="Sound familiar?"
-          subtitle="Slayt helps parents build responsibility through tasks, rewards, and consistency"
-        />
-
-        <div className="mt-14 grid md:grid-cols-3">
-          {cards.map((card, i) => (
-            <div key={card.title} className="flex flex-1">
-              <motion.div
-                initial={{ y: 20 }}
-                whileInView={{ y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="flex-1 p-6 md:px-8 mx-2 group cursor-pointer transition-all duration-300 hover:shadow hover:bg-white hover:rounded-sm"
-              >
-                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#E0F4FF] text-navy transition-all duration-300">
-                  <card.icon size={20} />
-                </div>
-                <h3 className="font-normal text-navy">{card.title}</h3>
-                <p className="mt-2 text-muted_foreground">{card.description}</p>
-              </motion.div>
-
-              {/* Half-height divider between cards, not after last */}
-              {i < cards.length - 1 && (
-                <div className="hidden md:flex items-center">
-                  <div className="h-1/2 w-px bg-border" />
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+    return (
+        <section className="px-6 pb-8 pt-16 md:pb-12 md:pt-24">
+            <Reveal className="flex flex-col items-center gap-4 text-center">
+                <Eyebrow>For parents</Eyebrow>
+                <SectionTitle className="max-w-[900px]">
+                    Sound <Script className="mr-[0.16em] text-brand-blue">familiar</Script>?
+                </SectionTitle>
+                <p className="max-w-[700px] text-[16px] leading-[24px] text-ink-secondary md:text-[18px] md:leading-[27px]">
+                    There’s a calmer way to get everyday tasks done.
+                </p>
+            </Reveal>
+            <ul className="mx-auto grid w-full max-w-[1200px] gap-3 pt-8 md:grid-cols-3 md:gap-6 md:pt-10">
+                {pains.map((p, i) => (
+                    <Reveal
+                        as="li"
+                        key={p.text}
+                        delay={i * 0.12}
+                        className={`flex items-center gap-4 rounded-[22px] p-5 md:flex-col md:items-start md:gap-6 md:rounded-[28px] md:p-7 ${p.bg}`}
+                    >
+                        <span className="flex size-11 shrink-0 items-center justify-center rounded-[14px] bg-white shadow-[0_6px_16px_#0b2e4e14] md:size-12 md:rounded-2xl">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={p.icon} alt="" className="size-[22px] md:size-6" />
+                        </span>
+                        <p className="text-[18px] font-bold leading-[24px] tracking-[-0.02em] text-ink-primary md:text-[22px] md:leading-[28px]">
+                            {p.text}
+                        </p>
+                    </Reveal>
+                ))}
+            </ul>
+        </section>
+    );
 }

@@ -14,10 +14,10 @@ export default async function BlogPage() {
     const posts = await getPosts();
 
     return (
-        <>
+        <div className="fit-desktop">
             <Navbar />
             <BlogList posts={posts} />
             <Footer />
-        </>
+        </div>
     );
 }

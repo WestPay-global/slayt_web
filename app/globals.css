@@ -91,3 +91,17 @@ body {
 html {
   scroll-behavior: smooth;
 }
+
+/*
+ * Launch design (homepage, nav, footer, final CTA): on laptop-size screens
+ * the 1440 design reads too large, so it is rendered as if the window were
+ * ~1600px wide: 80% at 1280px, easing back to 100% at 1600px and up.
+ * Media queries still see the real width, so breakpoints are unaffected.
+ */
+@media (min-width: 1280px) { .fit-desktop { zoom: 0.8; } }
+@media (min-width: 1360px) { .fit-desktop { zoom: 0.85; } }
+@media (min-width: 1440px) { .fit-desktop { zoom: 0.9; } }
+@media (min-width: 1520px) { .fit-desktop { zoom: 0.95; } }
+@media (min-width: 1600px) { .fit-desktop { zoom: 1; } }
+/* zoom compounds, so a nested one (e.g. the footer inside the homepage) must not apply again */
+.fit-desktop .fit-desktop { zoom: 1; }

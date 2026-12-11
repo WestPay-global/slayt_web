@@ -2,7 +2,7 @@ import { Metadata } from "next";
 
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
-import CTASection from "@/components/cta-section";
+import FinalCta from "@/components/home/final-cta";
 import TermsContent from "@/components/terms/terms-content";
 import TermsHero from "@/components/terms/hero";
 
@@ -20,11 +20,7 @@ export default function TermsPage() {
             <Navbar />
             <TermsHero />
             <TermsContent />
-            <CTASection
-                heading="Build habits that work for your family"
-                subtitle=""
-                note="No credit card required."
-            />
+            <FinalCta />
             <Footer />
         </main>
     );

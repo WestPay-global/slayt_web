@@ -53,7 +53,7 @@ export default async function BlogPost({
     if (!post) return notFound();
 
     return (
-        <main className="relative overflow-x-clip">
+        <main className="fit-desktop relative overflow-x-clip">
             <Navbar />
             <ArticleView post={post} />
             <Footer />

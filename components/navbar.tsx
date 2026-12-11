@@ -1,244 +1,108 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
-import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronDown } from "lucide-react";
-import Logo from "@/images/logo.png";
 
-type NavLink =
-    | { href: string; label: string; children?: never }
-    | { label: string; children: { href: string; label: string }[]; href?: never };
+import GetAppButton from "@/components/home/get-app-button";
+import { LogoLockup, StoreBadges } from "@/components/home/primitives";
+import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
 
-const navLinks: NavLink[] = [
-    { href: "/features", label: "Features" },
-    { href: "/about", label: "About" },
-    { href: "/pricing", label: "Pricing" },
-    { href: "/blog", label: "Blog" },
-    { href: "/contact", label: "Contact" },
-    {
-        label: "Resources",
-        children: [
-            { href: "/assessment", label: "Assessment" },
-        ],
-    },
+// Absolute "/#…" hrefs so the links also work from blog, assessment, etc.
+export const sectionLinks = [
+    { href: "/#features", label: "Features" },
+    { href: "/#how-it-works", label: "How it works" },
+    { href: "/#themes", label: "Themes" },
+    { href: "/#pricing", label: "Pricing" },
+    { href: "/#faq", label: "FAQ" },
 ];
 
-export default function Navbar() {
-    const pathname = usePathname();
-
-    const [mobileOpen, setMobileOpen] = useState(false);
-    const [resourcesOpen, setResourcesOpen] = useState(false);
+/**
+ * Site nav. On the homepage it sits transparently on the navy hero
+ * (`overlay`); on every other page it brings its own navy bar.
+ */
+export default function Navbar({ overlay = false }: { overlay?: boolean }) {
+    const [open, setOpen] = useState(false);
 
     return (
-        <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
-            <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-                <Link href="/" className="flex items-center gap-1.5">
-                    <Image src={Logo} alt="Slayt home" priority />
+        <header
+            className={cn("fit-desktop relative z-40", !overlay && "rounded-b-[28px] bg-brand-navy md:rounded-b-[40px]")}
+        >
+            <nav className="mx-auto flex w-full max-w-[1248px] items-center justify-between px-6 pb-[18px] pt-[18px] xl:pt-6">
+                <Link href="/" aria-label="Slayt home">
+                    <LogoLockup />
                 </Link>
 
-                {/* Desktop Navigation */}
-                <ul className="hidden items-center gap-8 md:flex">
-                    {navLinks.map((link) => {
-                        if (link.children) {
-                            return (
-                                <li
-                                    key={link.label}
-                                    className="relative"
-                                    onMouseEnter={() => setResourcesOpen(true)}
-                                    onMouseLeave={() => setResourcesOpen(false)}
-                                >
-                                    <button className="flex items-center gap-1 text-sm font-medium text-navy transition-colors hover:text-blue">
-                                        {link.label}
-                                        <ChevronDown
-                                            size={16}
-                                            className={`transition-transform duration-200 ${
-                                                resourcesOpen
-                                                    ? "rotate-180"
-                                                    : ""
-                                            }`}
-                                        />
-                                    </button>
-
-                                    <AnimatePresence>
-                                        {resourcesOpen && (
-                                            <motion.div
-                                                initial={{
-                                                    opacity: 0,
-                                                    y: 8,
-                                                }}
-                                                animate={{
-                                                    opacity: 1,
-                                                    y: 0,
-                                                }}
-                                                exit={{
-                                                    opacity: 0,
-                                                    y: 8,
-                                                }}
-                                                transition={{
-                                                    duration: 0.18,
-                                                }}
-                                                className="absolute left-0 top-full mt-3 w-52 overflow-hidden rounded-xl border border-border bg-white shadow-xl"
-                                            >
-                                                {link.children.map((child) => (
-                                                    <Link
-                                                        key={child.href}
-                                                        href={child.href}
-                                                        className={`block px-5 py-3 text-sm transition-colors hover:bg-gray-50 hover:text-blue ${
-                                                            pathname ===
-                                                            child.href
-                                                                ? "text-blue"
-                                                                : "text-navy"
-                                                        }`}
-                                                    >
-                                                        {child.label}
-                                                    </Link>
-                                                ))}
-                                            </motion.div>
-                                        )}
-                                    </AnimatePresence>
-                                </li>
-                            );
-                        }
-
-                        return (
-                            <li key={link.href}>
-                                <Link
-                                    href={link.href}
-                                    className={`text-sm font-medium transition-colors hover:text-blue ${
-                                        pathname === link.href
-                                            ? "text-blue"
-                                            : "text-navy"
-                                    }`}
-                                >
-                                    {link.label}
-                                </Link>
-                            </li>
-                        );
-                    })}
+                <ul className="hidden items-center gap-8 xl:flex">
+                    {sectionLinks.map((link) => (
+                        <li key={link.href}>
+                            <Link
+                                href={link.href}
+                                className="text-[15px] font-medium leading-[20px] text-ink-on-dark transition-colors hover:text-white"
+                            >
+                                {link.label}
+                            </Link>
+                        </li>
+                    ))}
                 </ul>
 
-                {/* Mobile Toggle */}
-                <button
-                    onClick={() => setMobileOpen(!mobileOpen)}
-                    className="text-navy md:hidden"
-                    aria-label={mobileOpen ? "Close menu" : "Open menu"}
-                >
-                    {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-                </button>
-            </nav>
-
-            {/* Mobile Navigation */}
-            <AnimatePresence>
-                {mobileOpen && (
-                    <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.2 }}
-                        className="overflow-hidden border-b border-border bg-background md:hidden"
+                <div className="hidden items-center gap-3 xl:flex">
+                    <Link
+                        href="/assessment"
+                        className="flex h-11 items-center gap-2 whitespace-nowrap rounded-full border-[1.5px] border-white/30 bg-white/[0.06] px-5 text-[15px] font-semibold leading-[20px] text-white transition-colors hover:bg-white/[0.12]"
                     >
-                        <ul className="flex flex-col gap-4 px-6 py-4">
-                            {navLinks.map((link) => {
-                                if (link.children) {
-                                    return (
-                                        <li key={link.label}>
-                                            <button
-                                                onClick={() =>
-                                                    setResourcesOpen(
-                                                        !resourcesOpen
-                                                    )
-                                                }
-                                                className="flex w-full items-center justify-between text-md font-medium text-navy"
-                                            >
-                                                {link.label}
-                                                <ChevronDown
-                                                    size={18}
-                                                    className={`transition-transform ${
-                                                        resourcesOpen
-                                                            ? "rotate-180"
-                                                            : ""
-                                                    }`}
-                                                />
-                                            </button>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src="/home/icon-sparkles.svg" alt="" className="size-4" />
+                        How responsible is your child?
+                    </Link>
+                    <GetAppButton className="h-11 bg-white px-5 text-[15px] text-brand-navy" />
+                </div>
 
-                                            <AnimatePresence>
-                                                {resourcesOpen && (
-                                                    <motion.div
-                                                        initial={{
-                                                            height: 0,
-                                                            opacity: 0,
-                                                        }}
-                                                        animate={{
-                                                            height: "auto",
-                                                            opacity: 1,
-                                                        }}
-                                                        exit={{
-                                                            height: 0,
-                                                            opacity: 0,
-                                                        }}
-                                                        className="overflow-hidden"
-                                                    >
-                                                        <div className="mt-2 ml-4 flex flex-col gap-3">
-                                                            {link.children.map(
-                                                                (child) => (
-                                                                    <Link
-                                                                        key={
-                                                                            child.href
-                                                                        }
-                                                                        href={
-                                                                            child.href
-                                                                        }
-                                                                        onClick={() =>
-                                                                            setMobileOpen(
-                                                                                false
-                                                                            )
-                                                                        }
-                                                                        className={`text-sm transition-colors hover:text-blue ${
-                                                                            pathname ===
-                                                                            child.href
-                                                                                ? "text-blue"
-                                                                                : "text-navy"
-                                                                        }`}
-                                                                    >
-                                                                        {
-                                                                            child.label
-                                                                        }
-                                                                    </Link>
-                                                                )
-                                                            )}
-                                                        </div>
-                                                    </motion.div>
-                                                )}
-                                            </AnimatePresence>
-                                        </li>
-                                    );
-                                }
-
-                                return (
-                                    <li key={link.href}>
+                <Sheet open={open} onOpenChange={setOpen}>
+                    <SheetTrigger asChild>
+                        <button
+                            type="button"
+                            aria-label="Open menu"
+                            className="flex size-11 items-center justify-center rounded-full border border-white/[0.16] bg-white/[0.08] xl:hidden"
+                        >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src="/home/icon-menu.svg" alt="" className="size-[22px]" />
+                        </button>
+                    </SheetTrigger>
+                    <SheetContent
+                        side="right"
+                        className="flex w-[86%] flex-col gap-0 border-none bg-brand-navy p-6 text-white [&>button]:text-white [&>button]:opacity-90"
+                    >
+                        <SheetTitle className="sr-only">Menu</SheetTitle>
+                        <LogoLockup />
+                        <ul className="mt-10 flex flex-col">
+                            {sectionLinks.map((link) => (
+                                <li key={link.href}>
+                                    <SheetClose asChild>
                                         <Link
                                             href={link.href}
-                                            onClick={() =>
-                                                setMobileOpen(false)
-                                            }
-                                            className={`block text-md font-medium transition-colors hover:text-blue ${
-                                                pathname === link.href
-                                                    ? "text-blue"
-                                                    : "text-navy"
-                                            }`}
+                                            className="block border-b border-white/10 py-4 text-[18px] font-semibold text-white"
                                         >
                                             {link.label}
                                         </Link>
-                                    </li>
-                                );
-                            })}
+                                    </SheetClose>
+                                </li>
+                            ))}
                         </ul>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+                        <SheetClose asChild>
+                            <Link
+                                href="/assessment"
+                                className="mt-8 flex items-center gap-2 self-start rounded-full border-[1.5px] border-white/30 bg-white/[0.06] py-2 pl-3 pr-[14px] text-[14px] font-semibold leading-[18px]"
+                            >
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src="/home/icon-sparkles.svg" alt="" className="size-4" />
+                                How responsible is your child?
+                            </Link>
+                        </SheetClose>
+                        <StoreBadges size="sm" className="mt-auto pt-8" />
+                    </SheetContent>
+                </Sheet>
+            </nav>
         </header>
     );
 }

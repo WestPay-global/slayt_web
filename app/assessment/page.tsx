@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
     return (
-        <main>
+        <main className="fit-desktop">
             <Navbar />
             <Quiz />
             <Footer />

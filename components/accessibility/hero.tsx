@@ -30,7 +30,7 @@ export default function AccessibilityHero() {
                             Start Free <ArrowRight size={16} />
                         </button>
                         <button
-                            onClick={() => router.push("/features")}
+                            onClick={() => router.push("/#features")}
                             className="flex items-center gap-2 rounded-[0.5rem] border border-blue px-6 py-3 text-sm font-semibold text-blue shadow-lg transition-transform hover:scale-105"
                         >
                             See Features

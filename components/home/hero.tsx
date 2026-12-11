@@ -1,218 +1,259 @@
-"use client";
 import Image from "next/image";
-import { useState, useEffect, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Play, CheckCircle2 } from "lucide-react";
-import heroImage from "@/images/hero-kid-mom.png";
-import kid1 from "@/images/kid-chores-1.png";
-import kid2 from "@/images/kid-chores-2.png";
-import kid3 from "@/images/kid-chores-3.png";
-import Vector from "@/images/Vector.png";
-import { BouncingText } from "../word-animate";
+import Link from "next/link";
 
-const images = [
-    { src: heroImage, alt: "Mother and son doing dishes together" },
-    { src: kid1, alt: "Child making their bed" },
-    { src: kid2, alt: "Child setting the table" },
-    { src: kid3, alt: "Child cleaning the counter" },
-];
+import Navbar from "@/components/navbar";
+import { BouncingWord, Reveal } from "./motion";
+import { CheckItem, Glow, Phone, Ring, Script, StoreBadges } from "./primitives";
+
+const floatCard = "flex items-center bg-white shadow-[0_18px_40px_#0b2e4e2e]";
+
+function FloatStreak() {
+    return (
+        <div className={`${floatCard} gap-2 rounded-full py-[10px] pl-3 pr-4 motion-safe:animate-float`}>
+            <Image
+                src="/home/flame.png"
+                alt=""
+                width={26}
+                height={30}
+                className="h-[30px] w-[26px] object-contain"
+            />
+            <span className="whitespace-nowrap text-[15px] font-semibold leading-[18px] text-ink-primary">
+                5-day streak
+            </span>
+        </div>
+    );
+}
+
+function FloatReward({ compact }: { compact?: boolean }) {
+    return (
+        <div
+            className={`${floatCard} motion-safe:animate-float [animation-delay:-1.3s] ${
+                compact
+                    ? "gap-2 rounded-2xl py-[10px] pl-[10px] pr-[14px]"
+                    : "gap-3 rounded-[20px] py-[14px] pl-4 pr-5"
+            }`}
+        >
+            <Image
+                src="/home/popcorn.png"
+                alt=""
+                width={44}
+                height={44}
+                className={compact ? "size-8 object-contain" : "size-11 object-contain"}
+            />
+            <span className="flex flex-col whitespace-nowrap">
+                <span
+                    className={`font-medium text-ink-muted ${compact ? "text-[11px] leading-[14px]" : "text-[13px] leading-[16px]"}`}
+                >
+                    Reward unlocked
+                </span>
+                <span
+                    className={`font-bold text-ink-primary ${compact ? "text-[15px] leading-[18px]" : "text-[18px] leading-[22px]"}`}
+                >
+                    Movie night
+                </span>
+            </span>
+        </div>
+    );
+}
+
+function FloatApproved({ compact }: { compact?: boolean }) {
+    return (
+        <div
+            className={`${floatCard} motion-safe:animate-float [animation-delay:-2.6s] ${
+                compact
+                    ? "gap-[10px] rounded-2xl py-[10px] pl-3 pr-[14px]"
+                    : "gap-3 rounded-[20px] py-[14px] pl-4 pr-5"
+            }`}
+        >
+            <span
+                className={`flex items-center justify-center rounded-full bg-brand-teal ${compact ? "size-8" : "size-10"}`}
+            >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/home/icon-check.svg" alt="" className={compact ? "size-[18px]" : "size-[22px]"} />
+            </span>
+            <span className="flex flex-col whitespace-nowrap">
+                <span
+                    className={`font-semibold text-ink-primary ${compact ? "text-[14px] leading-[18px]" : "text-[16px] leading-[20px]"}`}
+                >
+                    Make your bed
+                </span>
+                <span
+                    className={`font-medium text-brand-blue ${compact ? "text-[12px] leading-[16px]" : "text-[14px] leading-[18px]"}`}
+                >
+                    Approved · +10 pts
+                </span>
+            </span>
+        </div>
+    );
+}
 
 export default function Hero() {
-    const [activeIndex, setActiveIndex] = useState(0);
-    const [blinkingArrow, setBlinkingArrow] = useState<"left" | "right" | null>(
-        null,
-    );
-    const [showVideo, setShowVideo] = useState(false);
-
-    const MotionImage = motion(Image);
-
-    const goToNext = useCallback(() => {
-        setBlinkingArrow("right");
-        setTimeout(() => {
-            setActiveIndex((prev) => (prev + 1) % images.length);
-            setBlinkingArrow(null);
-        }, 300);
-    }, []);
-
-    useEffect(() => {
-        const interval = setInterval(goToNext, 4000);
-        return () => clearInterval(interval);
-    }, [goToNext]);
-
-    const smallImages = Array.from({ length: images.length - 1 }, (_, i) => {
-        const index = (activeIndex + 1 + i) % images.length;
-        return { ...images[index], originalIndex: index };
-    });
-
     return (
-        <section className="relative overflow-hidden px-6 pb-16 pt-12 md:pt-20 md:pb-24 border-b">
-            <div className="mx-auto max-w-6xl">
-                <div className="text-center">
-                    <h1 className="motion-safe:animate-hero-rise font-bold text-navy text-balance">
-                        Help your child grow into{" "}
-                        <br className="hidden md:block" />
-                        the <BouncingText text="person" />
-                        they&rsquo;re becoming.
+        <section className="relative overflow-hidden rounded-b-[36px] bg-brand-navy xl:rounded-b-[56px]">
+            {/* Background glows + rings, positioned from the 1440 frame's centre */}
+            <div aria-hidden className="pointer-events-none absolute inset-0 hidden xl:block">
+                <div className="absolute left-1/2 top-0 h-full w-[1440px] -translate-x-1/2">
+                    <Glow
+                        src="/home/glow-blue.svg"
+                        bleed={24.44}
+                        className="left-[700px] top-[-260px] size-[900px]"
+                    />
+                    <Glow
+                        src="/home/glow-teal.svg"
+                        bleed={32.26}
+                        className="left-[1000px] top-[420px] size-[620px]"
+                    />
+                    <Glow
+                        src="/home/glow-blue-low.svg"
+                        bleed={31.25}
+                        className="left-[-260px] top-[560px] size-[640px]"
+                    />
+                    <Ring src="/home/ring.svg" className="left-[760px] top-[60px] size-[620px]" />
+                    <Ring src="/home/ring-inner.svg" className="left-[845px] top-[145px] size-[450px]" />
+                </div>
+            </div>
+            <div aria-hidden className="pointer-events-none absolute inset-0 xl:hidden">
+                <Glow
+                    src="/home/feature-glow.svg"
+                    bleed={30.77}
+                    className="right-[-250px] top-[-160px] size-[520px]"
+                />
+            </div>
+
+            <div className="relative">
+                <Navbar overlay />
+            </div>
+
+            <div className="relative mx-auto w-full max-w-[1248px] px-6 xl:h-[690px]">
+                <div className="relative z-10 flex flex-col gap-5 pt-[14px] motion-safe:animate-hero-rise md:gap-6 xl:w-[560px] xl:pt-[70px]">
+                    {/* Mobile/tablet: the assessment entry point lives under the nav */}
+                    <Link
+                        href="/assessment"
+                        className="flex items-center gap-2 self-start rounded-full border-[1.5px] border-white/30 bg-white/[0.06] py-2 pl-3 pr-[14px] text-[14px] font-semibold leading-[18px] text-white xl:hidden"
+                    >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src="/home/icon-sparkles.svg" alt="" className="size-4" />
+                        How responsible is your child?
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src="/home/icon-arrow-white.svg" alt="" className="size-4" />
+                    </Link>
+
+                    <span className="hidden items-center gap-[10px] self-start rounded-full border border-white/[0.16] bg-white/[0.08] py-[6px] pl-3 pr-[14px] text-[13px] font-semibold leading-[18px] tracking-[0.01em] text-white xl:flex">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src="/home/dot.svg" alt="" className="size-2" />
+                        Now on iOS &amp; Android
+                    </span>
+
+                    <h1 className="max-w-[560px] text-[40px] font-[860] leading-[46px] tracking-[-0.03em] text-white md:text-[52px] md:leading-[60px] xl:text-[60px] xl:leading-[68px]">
+                        Help your child grow into the{" "}
+                        <Script className="text-[1.68em] text-brand-teal">
+                            <BouncingWord text="person" />
+                        </Script>{" "}
+                        they’re becoming.
                     </h1>
 
-                    <p className="motion-safe:animate-hero-rise [animation-delay:150ms] mx-auto mt-6 max-w-lg text-muted_foreground">
-                        Slayt helps families build routines, celebrate
-                        progress, <br className="hidden md:block" />
-                        and give children more responsibility as they
-                        grow{" "}
-                        <br className="hidden md:block" />
-                        while keeping parents connected and in control.
+                    <p className="max-w-[480px] text-[17px] leading-[26px] text-ink-on-dark md:text-[19px] md:leading-[29px]">
+                        Assign tasks once. Kids earn points. You stay in control.
                     </p>
 
-                    <div className="motion-safe:animate-hero-rise [animation-delay:300ms] mt-8 flex flex-wrap items-center justify-center gap-4">
-                        <button
-                            onClick={() => {
-                                const footer =
-                                    document.getElementById("footer");
-                                footer?.scrollIntoView({ behavior: "smooth" });
-                            }}
-                            className="flex items-center gap-2 rounded-[0.5rem] bg-blue px-6 py-3 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-105"
-                        >
-                            Start Free <ArrowRight size={16} />
-                        </button>
-
-                        {/* Watch Demo Button */}
-                        <motion.button
-                            onClick={() => setShowVideo(true)}
-                            className="flex items-center gap-2 text-sm font-semibold text-navy hover:text-teal transition-colors group"
-                            whileHover={{ scale: 1.02 }}
-                            whileTap={{ scale: 0.98 }}
-                        >
-                            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-teal text-white shadow-lg group-hover:scale-110 transition-transform">
-                                <Play size={18} fill="currentColor" />
-                            </span>
-                            See How Slayt Works
-                        </motion.button>
-                    </div>
-
-                    <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs text-muted_foreground">
-                        <span className="flex items-center gap-1.5">
-                            <CheckCircle2 size={14} className="text-navy" />
-                            Made for families with children aged 4–18
-                        </span>
-                        <span className="flex items-center gap-1.5">
-                            <CheckCircle2 size={14} className="text-navy" />
-                            Set up together in minutes
-                        </span>
-                    </div>
-                </div>
-
-                {/* Animated image gallery */}
-                <div className="motion-safe:animate-hero-rise [animation-delay:450ms] mt-8">
-                    <div className="relative mt-12 hidden md:block">
-                        <MotionImage
-                            key={activeIndex}
-                            src={Vector}
-                            alt=""
-                            animate={{ opacity: [1, 0.6, 1] }}
-                            transition={{
-                                duration: 1.4,
-                                repeat: Infinity,
-                                ease: "easeInOut",
-                            }}
-                            className="absolute top-[-14rem] right-[20rem]"
-                        />
-                    </div>
-
-                    <div className="grid grid-cols-3 gap-3 md:grid-cols-5 md:gap-4">
-                        {/* Main Image */}
-                        <div className="col-span-3 md:col-span-3 row-span-3 relative overflow-hidden rounded-2xl aspect-[4/3]">
-                            <AnimatePresence mode="wait" initial={false}>
-                                <motion.div
-                                    key={activeIndex}
-                                    initial={{ opacity: 0, scale: 1.05 }}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    exit={{ opacity: 0, scale: 0.95 }}
-                                    transition={{ duration: 0.5 }}
-                                    className="absolute inset-0"
-                                >
-                                    <Image
-                                        src={images[activeIndex].src}
-                                        alt={images[activeIndex].alt}
-                                        fill
-                                        className="object-cover"
-                                        priority
-                                    />
-                                </motion.div>
-                            </AnimatePresence>
+                    <div className="flex flex-col gap-[14px]">
+                        <StoreBadges size="sm" className="md:hidden" />
+                        <StoreBadges size="lg" className="hidden md:flex" />
+                        <div className="flex flex-wrap gap-x-4 gap-y-2 md:gap-x-6">
+                            <CheckItem>Free on iOS &amp; Android</CheckItem>
+                            <CheckItem>No credit card</CheckItem>
                         </div>
-
-                        {/* Small Images */}
-                        {smallImages.map((img) => {
-                            const originalIndex = images.findIndex(
-                                (im) => im.src === img.src,
-                            );
-                            return (
-                                <div
-                                    key={img.alt}
-                                    onClick={() =>
-                                        setActiveIndex(originalIndex)
-                                    }
-                                    className="col-span-1 md:col-span-2 relative overflow-hidden rounded-2xl cursor-pointer group aspect-square md:aspect-[28/10]"
-                                >
-                                    <Image
-                                        src={img.src}
-                                        alt={img.alt}
-                                        fill
-                                        className="object-cover transition-transform duration-300 group-hover:scale-105"
-                                    />
-                                    <div className="absolute inset-0 bg-[#001F30]/45" />
-                                </div>
-                            );
-                        })}
                     </div>
                 </div>
 
-                {/* Social Proof */}
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-sm text-navy">
-                    <span className="text-navy font-semibold">
-                        Used by 500+ families
-                    </span>
+                {/*
+                  Desktop art, drawn at the 1440 frame's coordinates and scaled to 85%.
+                  pointer-events-none: this layer spans the copy column too, and must
+                  not swallow clicks on the store badges underneath.
+                */}
+                <div
+                    aria-hidden
+                    className="pointer-events-none absolute right-[-20px] top-[20px] hidden h-[820px] w-[746px] origin-top-right scale-[0.85] xl:block"
+                >
+                    <Reveal from="right" delay={0.15} className="absolute left-[344px] top-[70px]">
+                        <Phone
+                            src="/home/screen-child-home.png"
+                            alt=""
+                            size="l"
+                            priority
+                            className="rotate-6 motion-safe:animate-float-slow [animation-delay:-3s]"
+                        />
+                    </Reveal>
+                    <Reveal from="right" className="absolute left-[156px] top-[131px]">
+                        <Phone
+                            src="/home/screen-parent-home.png"
+                            alt=""
+                            size="l"
+                            priority
+                            className="-rotate-[4deg] motion-safe:animate-float-slow"
+                        />
+                    </Reveal>
+                    <Reveal from="scale" delay={0.5} className="absolute left-[304px] top-[56px]">
+                        <FloatStreak />
+                    </Reveal>
+                    <Reveal from="scale" delay={0.65} className="absolute left-[494px] top-[426px]">
+                        <FloatReward />
+                    </Reveal>
+                    <Reveal from="scale" delay={0.8} className="absolute left-[4px] top-[516px]">
+                        <FloatApproved />
+                    </Reveal>
+                    <Reveal delay={0.9} className="absolute left-[540px] top-[594px]">
+                        <Image
+                            src="/home/bear-default.png"
+                            alt=""
+                            width={206}
+                            height={224}
+                            className="h-[224px] w-[206px] origin-bottom object-contain motion-safe:animate-wave"
+                        />
+                    </Reveal>
                 </div>
             </div>
 
-            {/* ==================== VIDEO MODAL ==================== */}
-            <AnimatePresence>
-                {showVideo && (
-                    <div
-                        className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4"
-                        onClick={() => setShowVideo(false)}
-                    >
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.95 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.95 }}
-                            transition={{ duration: 0.4 }}
-                            className="relative w-full max-w-5xl rounded-3xl overflow-hidden shadow-2xl"
-                            onClick={(e) => e.stopPropagation()}
-                        >
-                            {/* Close Button */}
-                            <button
-                                onClick={() => setShowVideo(false)}
-                                className="absolute -top-[-5] -right-[-2] z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white text-xl font-bold text-black shadow-xl hover:bg-gray-100 transition-all"
-                            >
-                                ✕
-                            </button>
-
-                            {/* YouTube Video */}
-                            <div className="aspect-video bg-navy">
-                                <iframe
-                                    src="https://www.youtube.com/embed/hkv8SgRZ7J8?autoplay=1&rel=0&modestbranding=1"
-                                    title="Slayt Demo"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                    allowFullScreen
-                                    className="w-full h-full"
-                                />
-                            </div>
-                        </motion.div>
-                    </div>
-                )}
-            </AnimatePresence>
+            {/* Mobile/tablet art (from the 390 frame) */}
+            <div
+                aria-hidden
+                className="pointer-events-none relative mx-auto mt-[35px] h-[480px] w-[390px] xl:hidden"
+            >
+                <Ring src="/home/ring.svg" className="left-[20px] top-[-20px] size-[400px]" />
+                <Reveal from="up" delay={0.15} className="absolute left-[108px] top-[11px]">
+                    <Phone
+                        src="/home/screen-child-home.png"
+                        alt=""
+                        size="m"
+                        priority
+                        className="rotate-6 motion-safe:animate-float-slow [animation-delay:-3s]"
+                    />
+                </Reveal>
+                <Reveal from="up" className="absolute left-[44px] top-[27px]">
+                    <Phone
+                        src="/home/screen-parent-home.png"
+                        alt=""
+                        size="m"
+                        priority
+                        className="-rotate-[4deg] motion-safe:animate-float-slow"
+                    />
+                </Reveal>
+                <Reveal from="scale" delay={0.5} className="absolute left-[214px] top-[80px]">
+                    <FloatReward compact />
+                </Reveal>
+                <Reveal from="scale" delay={0.65} className="absolute left-[16px] top-[300px]">
+                    <FloatApproved compact />
+                </Reveal>
+                <Reveal delay={0.8} className="absolute left-[250px] top-[300px]">
+                    <Image
+                        src="/home/bear-default.png"
+                        alt=""
+                        width={140}
+                        height={152}
+                        className="h-[152px] w-[140px] origin-bottom object-contain motion-safe:animate-wave"
+                    />
+                </Reveal>
+            </div>
         </section>
     );
 }

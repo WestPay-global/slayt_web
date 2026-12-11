@@ -4,7 +4,7 @@ import { ogImage } from "@/lib/og";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { motion } from "framer-motion";
-import CTASection from "@/components/cta-section";
+import FinalCta from "@/components/home/final-cta";
 import ContactForm from "@/components/contact/contact-form";
 
 export const metadata: Metadata = {
@@ -47,11 +47,7 @@ export default function ContactPage() {
                 </div>
             </section>*/}
             <ContactForm />
-            <CTASection
-                heading="Build habits that works for your family."
-                subtitle=""
-                note="No credit card required"
-            />
+            <FinalCta />
             <Footer />
         </main>
     );

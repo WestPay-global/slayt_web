@@ -2,7 +2,7 @@ import { Metadata } from "next";
 
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
-import CTASection from "@/components/cta-section";
+import FinalCta from "@/components/home/final-cta";
 import PrivacyContent from "@/components/privacy/privacy-content";
 import PrivacyHero from "@/components/privacy/hero";
 
@@ -21,15 +21,11 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
     return (
-        <main>
+        <main className="fit-desktop">
             <Navbar />
             <PrivacyHero />
             <PrivacyContent />
-            <CTASection
-                heading="Build habits that work for your family"
-                subtitle=""
-                note="No credit card required."
-            />
+            <FinalCta />
             <Footer />
         </main>
     );

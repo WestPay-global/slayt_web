@@ -1,0 +1,64 @@
+"use client";
+
+import type { MouseEvent, ReactNode } from "react";
+
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/links";
+import { cn } from "@/lib/utils";
+import { StoreBadges } from "./primitives";
+
+/**
+ * "Get the app": on a phone it goes straight to that platform's store;
+ * anywhere else it opens a small chooser with both store badges.
+ */
+export default function GetAppButton({
+    className,
+    children = "Get the app",
+    side = "bottom",
+}: {
+    className?: string;
+    children?: ReactNode;
+    side?: "top" | "bottom";
+}) {
+    const handleClick = (e: MouseEvent) => {
+        const ua = navigator.userAgent;
+        const store = /iPhone|iPad|iPod/i.test(ua)
+            ? APP_STORE_URL
+            : /Android/i.test(ua)
+              ? PLAY_STORE_URL
+              : null;
+        if (store) {
+            // Skip the chooser on phones.
+            e.preventDefault();
+            window.location.href = store;
+        }
+    };
+
+    return (
+        <Popover>
+            <PopoverTrigger asChild>
+                <button
+                    type="button"
+                    onClick={handleClick}
+                    className={cn(
+                        "flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full px-[22px] text-[15px] font-semibold leading-[20px] transition-opacity hover:opacity-90",
+                        className,
+                    )}
+                >
+                    {children}
+                </button>
+            </PopoverTrigger>
+            <PopoverContent
+                side={side}
+                align="end"
+                sideOffset={10}
+                className="w-auto rounded-[22px] border-line-subtle bg-white p-4 shadow-[0_18px_40px_#0b2e4e2e]"
+            >
+                <p className="mb-3 text-[14px] font-semibold leading-[18px] text-ink-primary">
+                    Free on iOS &amp; Android
+                </p>
+                <StoreBadges size="sm" className="flex-nowrap" />
+            </PopoverContent>
+        </Popover>
+    );
+}

@@ -1,54 +1,74 @@
 import { Metadata } from "next";
 import { ogImage } from "@/lib/og";
 
-import Navbar from "@/components/navbar";
 import Hero from "@/components/home/hero";
 import PainPoints from "@/components/home/pain-points";
 import HowItWorks from "@/components/home/how-it-works";
-import Testimonials from "@/components/home/testimonials";
-import AppPreview from "@/components/home/app-preview";
-import CTASection from "@/components/cta-section";
+import Features from "@/components/home/features";
+import Themes from "@/components/home/themes";
+import Pricing from "@/components/home/pricing";
+import Faq from "@/components/home/faq";
+import { homeFaqs } from "@/data/home-faq";
+import FinalCta from "@/components/home/final-cta";
+import StickyInstallBar from "@/components/home/sticky-install-bar";
+import { MotionProvider } from "@/components/home/motion";
 import Footer from "@/components/footer";
 
 const title = "Slayt | Parenting App for Confident, Independent Kids";
 const description =
-  "Build family routines, encourage responsibility and celebrate your child’s progress. Slayt gives parents and children a shared way to grow together.";
+    "Assign tasks once. Kids earn points. You stay in control. Slayt is the parenting app for routines and rewards, free on iOS and Android.";
 
 export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: "https://theslayt.com",
-    siteName: "Slayt",
-    title,
+    title: { absolute: title },
     description,
-    images: [ogImage],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: [ogImage.url],
-  },
+    alternates: { canonical: "/" },
+    openGraph: {
+        type: "website",
+        url: "https://theslayt.com",
+        siteName: "Slayt",
+        title,
+        description,
+        images: [ogImage],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+        images: [ogImage.url],
+    },
+};
+
+const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: homeFaqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
 };
 
 export default function Page() {
-  return (
-    <main>
-      <Navbar />
-      <Hero />
-      <PainPoints />
-      <HowItWorks />
-      <Testimonials />
-      <AppPreview />
-      <CTASection
-        heading="Start your calm parenting journey today."
-        subtitle="Most families notice changes within 7 days."
-        note="Cancel anytime. No pressure. Just peace."
-      />
-      <Footer />
-    </main>
-  );
+    return (
+        <main className="fit-desktop bg-surface-page">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+                }}
+            />
+            <MotionProvider>
+                <Hero />
+                <PainPoints />
+                <HowItWorks />
+                <Features />
+                <Themes />
+                <Pricing />
+                <Faq />
+                <FinalCta />
+                <Footer />
+                <StickyInstallBar />
+            </MotionProvider>
+        </main>
+    );
 }

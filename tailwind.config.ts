@@ -58,6 +58,28 @@ const config: Config = {
         blue: '#12A0F5',
         white: '#FFFFFF',
         muted_foreground: '#798185',
+        // Launch Dec 2026 tokens (Figma "Slayt Web – Launch Dec 2026").
+        brand: {
+          navy: '#0B2E4E',
+          'navy-deep': '#071F36',
+          blue: '#1EA5FC',
+          teal: '#33E4C6',
+          'teal-ink': '#12B89C',
+        },
+        ink: {
+          primary: '#0B2E4E',
+          secondary: '#4A6178',
+          muted: '#7A8CA0',
+          'on-dark': '#B9CCDF',
+        },
+        surface: {
+          page: '#F5F9FD',
+          'tint-blue': '#E6F5FF',
+          'tint-teal': '#E3FBF6',
+        },
+        line: {
+          subtle: '#DDE7F0',
+        },
       },
       fontFamily: {
   sans: ["-apple-system", "BlinkMacSystemFont", "SF Pro Display", "SF Pro Text", "system-ui", "sans-serif"],
@@ -91,8 +113,32 @@ const config: Config = {
           from: { transform: 'translateY(16px)' },
           to: { transform: 'none' },
         },
+        // Idle loops use the standalone `translate`/`rotate` properties so they
+        // stack on top of an element's own Tailwind transform (e.g. rotate-6).
+        'float': {
+          '0%, 100%': { translate: '0 0' },
+          '50%': { translate: '0 -10px' },
+        },
+        'sway': {
+          '0%, 100%': { rotate: '-3deg' },
+          '50%': { rotate: '3deg' },
+        },
+        'wave': {
+          '0%, 60%, 100%': { rotate: '0deg' },
+          '10%, 30%': { rotate: '-6deg' },
+          '20%, 40%': { rotate: '6deg' },
+        },
+        'coin-spin': {
+          '0%, 100%': { translate: '0 0', rotate: '0deg' },
+          '50%': { translate: '0 -8px', rotate: '12deg' },
+        },
       },
       animation: {
+        'float': 'float 4s ease-in-out infinite',
+        'float-slow': 'float 6s ease-in-out infinite',
+        'sway': 'sway 5s ease-in-out infinite',
+        'wave': 'wave 3.5s ease-in-out infinite',
+        'coin-spin': 'coin-spin 3.2s ease-in-out infinite',
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'hero-rise': 'hero-rise .6s cubic-bezier(.2,.7,.2,1) both',
