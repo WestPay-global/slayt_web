@@ -4,6 +4,7 @@ import { ogImage } from "@/lib/og";
 import Hero from "@/components/home/hero";
 import PainPoints from "@/components/home/pain-points";
 import HowItWorks from "@/components/home/how-it-works";
+import InteractiveDemo from "@/components/home/interactive-demo";
 import Features from "@/components/home/features";
 import Themes from "@/components/home/themes";
 import Pricing from "@/components/home/pricing";
@@ -61,6 +62,7 @@ export default function Page() {
                 <Hero />
                 <PainPoints />
                 <HowItWorks />
+                <InteractiveDemo />
                 <Features />
                 <Themes />
                 <Pricing />
