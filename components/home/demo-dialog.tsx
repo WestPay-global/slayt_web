@@ -2,94 +2,43 @@
 
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 
 import { trackEvent } from "@/lib/analytics";
-import { DEMO_VIDEO_NAME, DEMO_VIDEO_URL } from "@/lib/links";
-
-/* Minimal typing for the bits of the YouTube IFrame API used here. */
-type YTPlayer = { destroy: () => void };
-type YTNamespace = {
-    Player: new (
-        el: HTMLIFrameElement,
-        opts: { events: { onStateChange: (e: { data: number }) => void } },
-    ) => YTPlayer;
-    PlayerState: { PLAYING: number; ENDED: number };
-};
-declare global {
-    interface Window {
-        YT?: YTNamespace;
-        onYouTubeIframeAPIReady?: () => void;
-    }
-}
-
-let ytApi: Promise<YTNamespace> | null = null;
-function loadYouTubeApi(): Promise<YTNamespace> {
-    if (window.YT?.Player) return Promise.resolve(window.YT);
-    if (!ytApi) {
-        ytApi = new Promise((resolve) => {
-            const previous = window.onYouTubeIframeAPIReady;
-            window.onYouTubeIframeAPIReady = () => {
-                previous?.();
-                resolve(window.YT!);
-            };
-            const script = document.createElement("script");
-            script.src = "https://www.youtube.com/iframe_api";
-            script.async = true;
-            document.head.appendChild(script);
-        });
-    }
-    return ytApi;
-}
+import { DEMO_VIDEO_NAME, DEMO_VIDEO_POSTER, DEMO_VIDEO_URL } from "@/lib/links";
 
 const videoParams = { video_name: DEMO_VIDEO_NAME, player: "modal" };
 
-/** The YouTube embed, reporting video_demo_played / video_demo_completed once per opening. */
+/** The demo video, reporting video_demo_played / video_demo_completed once per opening. */
 function DemoVideo() {
-    const frameRef = useRef<HTMLIFrameElement>(null);
-
-    useEffect(() => {
-        let player: YTPlayer | null = null;
-        let cancelled = false;
-        let played = false;
-        let completed = false;
-
-        loadYouTubeApi().then((YT) => {
-            if (cancelled || !frameRef.current) return;
-            player = new YT.Player(frameRef.current, {
-                events: {
-                    onStateChange: ({ data }) => {
-                        if (data === YT.PlayerState.PLAYING && !played) {
-                            played = true;
-                            trackEvent("video_demo_played", videoParams);
-                        } else if (data === YT.PlayerState.ENDED && !completed) {
-                            completed = true;
-                            trackEvent("video_demo_completed", videoParams);
-                        }
-                    },
-                },
-            });
-        });
-
-        return () => {
-            cancelled = true;
-            player?.destroy();
-        };
-    }, []);
+    // The dialog unmounts its content on close, so these reset per opening.
+    const played = useRef(false);
+    const completed = useRef(false);
 
     return (
-        <iframe
-            ref={frameRef}
+        <video
             src={DEMO_VIDEO_URL}
-            title="Slayt Demo"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            className="size-full"
+            poster={DEMO_VIDEO_POSTER}
+            autoPlay
+            controls
+            playsInline
+            preload="auto"
+            className="size-full bg-black"
+            onPlaying={() => {
+                if (played.current) return;
+                played.current = true;
+                trackEvent("video_demo_played", videoParams);
+            }}
+            onEnded={() => {
+                if (completed.current) return;
+                completed.current = true;
+                trackEvent("video_demo_completed", videoParams);
+            }}
         />
     );
 }
 
-/** "Watch the 30-second demo": the product video in a modal, as on the previous site. */
+/** "Watch the 20-second demo": the How Slayt Works video in a modal. */
 export default function DemoDialog() {
     return (
         <DialogPrimitive.Root>
@@ -103,7 +52,7 @@ export default function DemoDialog() {
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src="/home/icon-play.svg" alt="" className="relative size-[18px]" />
                     </span>
-                    Watch the 30-second demo
+                    Watch the 20-second demo
                 </button>
             </DialogPrimitive.Trigger>
             <DialogPrimitive.Portal>
@@ -112,7 +61,7 @@ export default function DemoDialog() {
                     aria-describedby={undefined}
                     className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-32px)] max-w-5xl -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-3xl bg-brand-navy shadow-2xl outline-none data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95"
                 >
-                    <DialogPrimitive.Title className="sr-only">Slayt demo</DialogPrimitive.Title>
+                    <DialogPrimitive.Title className="sr-only">How Slayt works</DialogPrimitive.Title>
                     <div className="aspect-video">
                         <DemoVideo />
                     </div>
