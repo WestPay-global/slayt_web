@@ -28,7 +28,7 @@ export default function StickyInstallBar() {
                     </span>
                     <span className="text-[13px] leading-[17px] text-ink-muted">No credit card</span>
                 </span>
-                <GetAppButton side="top" className="bg-brand-blue text-white" />
+                <GetAppButton side="top" placement="sticky_bar" className="bg-brand-blue text-white" />
             </div>
             {/* Room under the footer so the bar never covers it */}
             <div aria-hidden className="h-24 bg-brand-navy-deep md:hidden" />

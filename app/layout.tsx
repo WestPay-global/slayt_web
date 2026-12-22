@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Smooch } from "next/font/google";
+import Analytics from "@/components/analytics/analytics";
 import ScrollToTop from "@/components/scroll-to-top";
+import { GA4_ID } from "@/lib/analytics";
 import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/links";
 import { ogImage } from "@/lib/og";
 
@@ -110,20 +112,11 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en" className={`${smooch.variable}`}>
-          {/* Google tag for Ads and Analytics */}
+            {/* gtag.js; configured (GA4 + existing Ads tag) with the Meta Pixel in <Analytics /> */}
             <Script
-                 src="https://www.googletagmanager.com/gtag/js?id=AW-17360140927"
-                 strategy="afterInteractive"
+                src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`}
+                strategy="afterInteractive"
             />
-            <Script id="google-ads" strategy="afterInteractive">
-                              {`
-                                window.dataLayer = window.dataLayer || [];
-                                function gtag(){dataLayer.push(arguments);}
-                                gtag('js', new Date());
-                                gtag('config', 'AW-17360140927');
-                                gtag('config', 'G-T5W4G6JK46');
-                              `}
-            </Script>
             <body className="antialiased">
                 <script
                     type="application/ld+json"
@@ -131,6 +124,7 @@ export default function RootLayout({
                         __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
                     }}
                 />
+                <Analytics />
                 <ScrollToTop />
                 {children}
             </body>

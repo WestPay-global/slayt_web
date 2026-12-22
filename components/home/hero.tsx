@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import UtmLink from "@/components/analytics/utm-link";
 
 import Navbar from "@/components/navbar";
 import { BouncingWord, Reveal } from "./motion";
@@ -127,7 +127,7 @@ export default function Hero() {
             <div className="relative mx-auto w-full max-w-[1248px] px-6 xl:h-[690px]">
                 <div className="relative z-10 flex flex-col gap-5 pt-[14px] motion-safe:animate-hero-rise md:gap-6 xl:w-[560px] xl:pt-[70px]">
                     {/* Mobile/tablet: the assessment entry point lives under the nav */}
-                    <Link
+                    <UtmLink
                         href="/assessment"
                         className="flex items-center gap-2 self-start rounded-full border-[1.5px] border-white/30 bg-white/[0.06] py-2 pl-3 pr-[14px] text-[14px] font-semibold leading-[18px] text-white xl:hidden"
                     >
@@ -136,7 +136,7 @@ export default function Hero() {
                         How responsible is your child?
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src="/home/icon-arrow-white.svg" alt="" className="size-4" />
-                    </Link>
+                    </UtmLink>
 
                     <span className="hidden items-center gap-[10px] self-start rounded-full border border-white/[0.16] bg-white/[0.08] py-[6px] pl-3 pr-[14px] text-[13px] font-semibold leading-[18px] tracking-[0.01em] text-white xl:flex">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -157,8 +157,8 @@ export default function Hero() {
                     </p>
 
                     <div className="flex flex-col gap-[14px]">
-                        <StoreBadges size="sm" className="md:hidden" />
-                        <StoreBadges size="lg" className="hidden md:flex" />
+                        <StoreBadges size="sm" placement="hero" className="md:hidden" />
+                        <StoreBadges size="lg" placement="hero" className="hidden md:flex" />
                         <div className="flex flex-wrap gap-x-4 gap-y-2 md:gap-x-6">
                             <CheckItem>Free on iOS &amp; Android</CheckItem>
                             <CheckItem>No credit card</CheckItem>

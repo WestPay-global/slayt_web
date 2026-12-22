@@ -32,8 +32,8 @@ export default function FinalCta() {
                     <p className="text-[17px] font-medium leading-[24px] text-white md:text-[19px] md:leading-[26px]">
                         On iOS and Android.
                     </p>
-                    <StoreBadges size="sm" className="md:hidden" />
-                    <StoreBadges size="lg" className="hidden md:flex" />
+                    <StoreBadges size="sm" placement="final_cta" className="md:hidden" />
+                    <StoreBadges size="lg" placement="final_cta" className="hidden md:flex" />
                     <CheckItem tone="white">No credit card</CheckItem>
                 </div>
 

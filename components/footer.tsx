@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import UtmLink from "@/components/analytics/utm-link";
 import { LogoLockup, StoreBadges } from "@/components/home/primitives";
 import { ADDRESS, SUPPORT_EMAIL, SUPPORT_PHONE } from "@/lib/links";
 
@@ -52,7 +53,7 @@ export default function Footer() {
                         <p className="text-[14px] leading-[22px] text-ink-on-dark">
                             A parenting app for routines, rewards, and staying in control.
                         </p>
-                        <StoreBadges size="sm" className="flex-nowrap md:gap-[10px]" />
+                        <StoreBadges size="sm" placement="footer" className="flex-nowrap md:gap-[10px]" />
                     </div>
 
                     {columns.map((col) => (
@@ -61,16 +62,20 @@ export default function Footer() {
                                 {col.title}
                             </h4>
                             <ul className="flex flex-col gap-[10px]">
-                                {col.links.map((l) => (
-                                    <li key={l.label}>
-                                        <Link
-                                            href={l.href}
-                                            className="text-[14px] leading-[20px] text-ink-on-dark transition-colors hover:text-white"
-                                        >
-                                            {l.label}
-                                        </Link>
-                                    </li>
-                                ))}
+                                {col.links.map((l) => {
+                                    // The assessment link keeps the visitor's UTMs.
+                                    const LinkTag = l.href === "/assessment" ? UtmLink : Link;
+                                    return (
+                                        <li key={l.label}>
+                                            <LinkTag
+                                                href={l.href}
+                                                className="text-[14px] leading-[20px] text-ink-on-dark transition-colors hover:text-white"
+                                            >
+                                                {l.label}
+                                            </LinkTag>
+                                        </li>
+                                    );
+                                })}
                             </ul>
                         </div>
                     ))}

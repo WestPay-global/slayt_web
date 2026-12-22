@@ -95,6 +95,7 @@ export default function Pricing() {
                         </ul>
                         <GetAppButton
                             side="top"
+                            placement="pricing"
                             className={`h-11 w-full text-white ${p.featured ? "bg-brand-blue" : "bg-brand-navy"}`}
                         >
                             {p.cta}

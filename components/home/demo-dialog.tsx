@@ -2,8 +2,92 @@
 
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
+import { useEffect, useRef } from "react";
 
-import { DEMO_VIDEO_URL } from "@/lib/links";
+import { trackEvent } from "@/lib/analytics";
+import { DEMO_VIDEO_NAME, DEMO_VIDEO_URL } from "@/lib/links";
+
+/* Minimal typing for the bits of the YouTube IFrame API used here. */
+type YTPlayer = { destroy: () => void };
+type YTNamespace = {
+    Player: new (
+        el: HTMLIFrameElement,
+        opts: { events: { onStateChange: (e: { data: number }) => void } },
+    ) => YTPlayer;
+    PlayerState: { PLAYING: number; ENDED: number };
+};
+declare global {
+    interface Window {
+        YT?: YTNamespace;
+        onYouTubeIframeAPIReady?: () => void;
+    }
+}
+
+let ytApi: Promise<YTNamespace> | null = null;
+function loadYouTubeApi(): Promise<YTNamespace> {
+    if (window.YT?.Player) return Promise.resolve(window.YT);
+    if (!ytApi) {
+        ytApi = new Promise((resolve) => {
+            const previous = window.onYouTubeIframeAPIReady;
+            window.onYouTubeIframeAPIReady = () => {
+                previous?.();
+                resolve(window.YT!);
+            };
+            const script = document.createElement("script");
+            script.src = "https://www.youtube.com/iframe_api";
+            script.async = true;
+            document.head.appendChild(script);
+        });
+    }
+    return ytApi;
+}
+
+const videoParams = { video_name: DEMO_VIDEO_NAME, player: "modal" };
+
+/** The YouTube embed, reporting video_demo_played / video_demo_completed once per opening. */
+function DemoVideo() {
+    const frameRef = useRef<HTMLIFrameElement>(null);
+
+    useEffect(() => {
+        let player: YTPlayer | null = null;
+        let cancelled = false;
+        let played = false;
+        let completed = false;
+
+        loadYouTubeApi().then((YT) => {
+            if (cancelled || !frameRef.current) return;
+            player = new YT.Player(frameRef.current, {
+                events: {
+                    onStateChange: ({ data }) => {
+                        if (data === YT.PlayerState.PLAYING && !played) {
+                            played = true;
+                            trackEvent("video_demo_played", videoParams);
+                        } else if (data === YT.PlayerState.ENDED && !completed) {
+                            completed = true;
+                            trackEvent("video_demo_completed", videoParams);
+                        }
+                    },
+                },
+            });
+        });
+
+        return () => {
+            cancelled = true;
+            player?.destroy();
+        };
+    }, []);
+
+    return (
+        <iframe
+            ref={frameRef}
+            src={DEMO_VIDEO_URL}
+            title="Slayt Demo"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            className="size-full"
+        />
+    );
+}
 
 /** "Watch the 30-second demo": the product video in a modal, as on the previous site. */
 export default function DemoDialog() {
@@ -30,13 +114,7 @@ export default function DemoDialog() {
                 >
                     <DialogPrimitive.Title className="sr-only">Slayt demo</DialogPrimitive.Title>
                     <div className="aspect-video">
-                        <iframe
-                            src={DEMO_VIDEO_URL}
-                            title="Slayt Demo"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowFullScreen
-                            className="size-full"
-                        />
+                        <DemoVideo />
                     </div>
                     <DialogPrimitive.Close
                         aria-label="Close demo"

@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { normalizeAssessmentPhone } from "@/lib/assessment-phone";
-import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/links";
+import StoreLink from "@/components/analytics/store-link";
+import { trackEvent } from "@/lib/analytics";
 import {
     Heart,
     CheckCheck,
@@ -67,6 +68,8 @@ const introPills = [
 const MAX_RAW = 25;
 const DISPLAY_MAX = 30;
 
+const QUIZ_ID = "parenting_assessment";
+
 export default function Quiz() {
     const [phase, setPhase] = useState<Phase>("intro");
     const [step, setStep] = useState(0);
@@ -99,6 +102,16 @@ export default function Quiz() {
         () => getResultTier(scaledScore, DISPLAY_MAX),
         [scaledScore],
     );
+
+    // quiz_started: once, on the first answer (child info or a question).
+    const startedTracked = useRef(false);
+    useEffect(() => {
+        if (startedTracked.current) return;
+        if (age !== "" || childFor !== "" || Object.keys(answers).length > 0) {
+            startedTracked.current = true;
+            trackEvent("quiz_started", { quiz_id: QUIZ_ID });
+        }
+    }, [age, childFor, answers]);
 
     const canContinue = () => {
         if (current.type === "child-info") return age !== "" && childFor !== "";
@@ -149,6 +162,8 @@ export default function Quiz() {
                 setSubmitError(result.message || "Unable to submit. Please try again.");
                 return;
             }
+            // Only after a successful submit. No answers, names or emails.
+            trackEvent("quiz_completed", { quiz_id: QUIZ_ID }, { metaStandardEvent: "Lead" });
             setPhase("done");
         } catch {
             setSubmitError("Unable to connect. Please try again.");
@@ -925,28 +940,20 @@ function Done() {
                     Start buikding responsibility today with Slayt.
                 </p>
                 <div className="mt-4 flex flex-col items-center gap-3">
-                    <a
-                        href={APP_STORE_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
+                    <StoreLink platform="ios" placement="assessment_result">
                         <Image
                             src={Apple}
                             alt="Download on the App Store"
                             className="h-[44px] w-auto"
                         />
-                    </a>
-                    <a
-                        href={PLAY_STORE_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
+                    </StoreLink>
+                    <StoreLink platform="android" placement="assessment_result">
                         <Image
                             src={Google}
                             alt="Get it on Google Play"
                             className="h-[44px] w-auto"
                         />
-                    </a>
+                    </StoreLink>
                 </div>
             </div>
 
@@ -960,8 +967,9 @@ function Done() {
                             navigator
                                 .share({
                                     title: "Slayt Parenting Assessment",
+                                    // No query string, so a shared link doesn't carry this visitor's ad UTMs.
                                     url: typeof window !== "undefined"
-                                        ? window.location.href
+                                        ? `${window.location.origin}${window.location.pathname}`
                                         : "",
                                 })
                                 .catch(() => {});

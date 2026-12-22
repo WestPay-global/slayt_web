@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+
+import UtmLink from "@/components/analytics/utm-link";
 import { useState } from "react";
 
 import GetAppButton from "@/components/home/get-app-button";
@@ -47,15 +49,15 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                 </ul>
 
                 <div className="hidden items-center gap-3 xl:flex">
-                    <Link
+                    <UtmLink
                         href="/assessment"
                         className="flex h-11 items-center gap-2 whitespace-nowrap rounded-full border-[1.5px] border-white/30 bg-white/[0.06] px-5 text-[15px] font-semibold leading-[20px] text-white transition-colors hover:bg-white/[0.12]"
                     >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src="/home/icon-sparkles.svg" alt="" className="size-4" />
                         How responsible is your child?
-                    </Link>
-                    <GetAppButton className="h-11 bg-white px-5 text-[15px] text-brand-navy" />
+                    </UtmLink>
+                    <GetAppButton placement="header" className="h-11 bg-white px-5 text-[15px] text-brand-navy" />
                 </div>
 
                 <Sheet open={open} onOpenChange={setOpen}>
@@ -90,16 +92,16 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
                             ))}
                         </ul>
                         <SheetClose asChild>
-                            <Link
+                            <UtmLink
                                 href="/assessment"
                                 className="mt-8 flex items-center gap-2 self-start rounded-full border-[1.5px] border-white/30 bg-white/[0.06] py-2 pl-3 pr-[14px] text-[14px] font-semibold leading-[18px]"
                             >
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img src="/home/icon-sparkles.svg" alt="" className="size-4" />
                                 How responsible is your child?
-                            </Link>
+                            </UtmLink>
                         </SheetClose>
-                        <StoreBadges size="sm" className="mt-auto pt-8" />
+                        <StoreBadges size="sm" placement="header" className="mt-auto pt-8" />
                     </SheetContent>
                 </Sheet>
             </nav>

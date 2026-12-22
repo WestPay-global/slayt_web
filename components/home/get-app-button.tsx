@@ -3,7 +3,8 @@
 import type { MouseEvent, ReactNode } from "react";
 
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/links";
+import { playStoreUrl, trackStoreBadgeClick, type BadgePlacement } from "@/lib/analytics";
+import { APP_STORE_URL } from "@/lib/links";
 import { cn } from "@/lib/utils";
 import { StoreBadges } from "./primitives";
 
@@ -15,22 +16,25 @@ export default function GetAppButton({
     className,
     children = "Get the app",
     side = "bottom",
+    placement,
 }: {
+    placement: BadgePlacement;
     className?: string;
     children?: ReactNode;
     side?: "top" | "bottom";
 }) {
     const handleClick = (e: MouseEvent) => {
         const ua = navigator.userAgent;
-        const store = /iPhone|iPad|iPod/i.test(ua)
-            ? APP_STORE_URL
-            : /Android/i.test(ua)
-              ? PLAY_STORE_URL
-              : null;
-        if (store) {
+        const platform = /iPhone|iPad|iPod/i.test(ua) ? "ios" : /Android/i.test(ua) ? "android" : null;
+        if (platform) {
             // Skip the chooser on phones.
             e.preventDefault();
-            window.location.href = store;
+            trackStoreBadgeClick(platform, placement);
+            const store = platform === "ios" ? APP_STORE_URL : playStoreUrl();
+            // Brief pause so the tracking requests are on their way before the page unloads.
+            setTimeout(() => {
+                window.location.href = store;
+            }, 150);
         }
     };
 
@@ -57,7 +61,7 @@ export default function GetAppButton({
                 <p className="mb-3 text-[14px] font-semibold leading-[18px] text-ink-primary">
                     Free on iOS &amp; Android
                 </p>
-                <StoreBadges size="sm" className="flex-nowrap" />
+                <StoreBadges size="sm" placement={placement} className="flex-nowrap" />
             </PopoverContent>
         </Popover>
     );
