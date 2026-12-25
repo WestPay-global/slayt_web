@@ -10,6 +10,6 @@ export const DEMO_VIDEO_POSTER = "/videos/how-slayt-works-20s-poster.jpg";
 // video_name sent with video_demo_played / video_demo_completed.
 export const DEMO_VIDEO_NAME = "how_slayt_works_20s";
 
-export const SUPPORT_EMAIL = "Support.slayt@earlybirdcrystals.com";
+export const SUPPORT_EMAIL = "support@theslayt.com";
 export const SUPPORT_PHONE = "+16473666979";
 export const ADDRESS = "624 Hamilton Crescent, Milton, Ontario, Canada";

@@ -53,7 +53,7 @@ type Phase = "intro" | "quiz" | "analysing" | "unlock" | "done";
 const introBenefits = [
     { icon: Heart, label: "Your child’s Responsibility Score" },
     { icon: CheckCheck, label: "Personalised parenting recommendations" },
-    { icon: UserRoundCheck, label: "Age-appropriate responsiilities" },
+    { icon: UserRoundCheck, label: "Age-appropriate responsibilities" },
     { icon: CalendarHeart, label: "Family Routine Planner" },
     { icon: CalendarDays, label: "7-Day responsibility Challenge" },
 ];
@@ -937,7 +937,7 @@ function Done() {
                     While you wait...
                 </h3>
                 <p className="mt-1 text-sm text-muted_foreground">
-                    Start buikding responsibility today with Slayt.
+                    Start building responsibility today with Slayt.
                 </p>
                 <div className="mt-4 flex flex-col items-center gap-3">
                     <StoreLink platform="ios" placement="assessment_result">

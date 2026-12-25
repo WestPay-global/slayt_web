@@ -2,6 +2,8 @@
 
 import { CheckCircle2 } from "lucide-react";
 
+import { SUPPORT_EMAIL } from "@/lib/links";
+
 const sections = [
   {
     number: 1,
@@ -82,7 +84,7 @@ const sections = [
     paragraphs: [
       "Accessibility is a continuous process.",
       "We welcome feedback to make Slayt better for all families.",
-      "Contact:  accessibility@slaytapp.com",
+      `Contact: ${SUPPORT_EMAIL}`,
     ],
     bullets: [],
     features: [],

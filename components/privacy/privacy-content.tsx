@@ -1,5 +1,7 @@
 "use client";
 
+import { SUPPORT_EMAIL } from "@/lib/links";
+
 const sections = [
   {
     number: 1,
@@ -173,8 +175,7 @@ const sections = [
     closing: null,
     bulletGroups: [],
     contact: {
-      email: "support@slaytapp.com",
-      note: "(Replace with real address)",
+      email: SUPPORT_EMAIL,
     },
   },
 ];
@@ -249,10 +250,7 @@ export default function PrivacyContent() {
                     className="text-blue hover:underline"
                   >
                     {section.contact.email}
-                  </a>{" "}
-                  <span className="text-muted_foreground/60">
-                    {section.contact.note}
-                  </span>
+                  </a>
                 </p>
               )}
             </div>
