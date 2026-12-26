@@ -162,7 +162,7 @@ const sections = [
     number: 14,
     title: "Governing Law",
     paragraphs: [
-      "These Terms are governed by the laws of [Insert Country/State].",
+      "These Terms are governed by the laws of Ontario, Canada.",
       "Any disputes shall be resolved under the applicable jurisdiction of that region.",
     ],
     bullets: [],
