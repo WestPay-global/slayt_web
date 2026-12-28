@@ -10,12 +10,12 @@ import { LogoLockup, StoreBadges } from "@/components/home/primitives";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
-// Absolute "/#…" hrefs so the links also work from blog, assessment, etc.
+// Absolute "/#…" hrefs so the section links also work from blog, assessment, etc.
 export const sectionLinks = [
     { href: "/#features", label: "Features" },
     { href: "/#how-it-works", label: "How it works" },
     { href: "/#themes", label: "Themes" },
-    { href: "/#pricing", label: "Pricing" },
+    { href: "/pricing", label: "Pricing" },
     { href: "/#faq", label: "FAQ" },
 ];
 
