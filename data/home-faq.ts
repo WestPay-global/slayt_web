@@ -2,7 +2,7 @@
 export const homeFaqs = [
     {
         q: "Is Slayt really free?",
-        a: "Yes. Starter is free on iOS and Android, with no credit card. Paid plans add more when your family needs it.",
+        a: "Yes. The Free plan is available on iOS and Android for one child, with no credit card. Family adds more when your family needs it.",
     },
     {
         q: "What ages is it for?",
@@ -14,6 +14,6 @@ export const homeFaqs = [
     },
     {
         q: "Can both parents use it?",
-        a: "Yes. Invite a co-parent or guardian from the parent app and run the family routine together.",
+        a: "Yes. With the Family plan, you can invite a co-parent or guardian from the parent app and run the family routine together.",
     },
 ];

@@ -6,8 +6,8 @@ const BASE = "https://theslayt.com";
 // Set `updated` to the page's real last-edit date whenever its content
 // changes. changefreq/priority are omitted: Google ignores them.
 const pages: { path: string; updated: string }[] = [
-    { path: "", updated: "2026-12-28" },
-    { path: "/pricing", updated: "2026-12-28" },
+    { path: "", updated: "2026-12-29" },
+    { path: "/pricing", updated: "2026-12-29" },
     { path: "/blog", updated: "2026-10-24" },
     { path: "/contact", updated: "2026-10-24" },
     { path: "/privacy", updated: "2026-10-24" },

@@ -17,11 +17,14 @@ export default function GetAppButton({
     children = "Get the app",
     side = "bottom",
     placement,
+    popoverTitle = "Free on iOS & Android",
 }: {
     placement: BadgePlacement;
     className?: string;
     children?: ReactNode;
     side?: "top" | "bottom";
+    /** Heading of the desktop store chooser. */
+    popoverTitle?: string;
 }) {
     const handleClick = (e: MouseEvent) => {
         const ua = navigator.userAgent;
@@ -59,7 +62,7 @@ export default function GetAppButton({
                 className="w-auto rounded-[22px] border-line-subtle bg-white p-4 shadow-[0_18px_40px_#0b2e4e2e]"
             >
                 <p className="mb-3 text-[14px] font-semibold leading-[18px] text-ink-primary">
-                    Free on iOS &amp; Android
+                    {popoverTitle}
                 </p>
                 <StoreBadges size="sm" placement={placement} className="flex-nowrap" />
             </PopoverContent>

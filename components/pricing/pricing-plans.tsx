@@ -20,6 +20,8 @@ type Plan = {
     items: string[];
     /** null while the plan can't be bought yet. */
     cta: string | null;
+    /** Overrides the heading of the CTA's desktop store chooser. */
+    ctaPopoverTitle?: string;
     featured?: boolean;
 };
 
@@ -67,6 +69,7 @@ const plans: Plan[] = [
             "Extra kids’ themes",
         ],
         cta: "Choose Family",
+        ctaPopoverTitle: "Get Slayt on iOS & Android",
         featured: true,
     },
     {
@@ -128,7 +131,7 @@ function BillingToggle({ value, onChange }: { value: Billing; onChange: (b: Bill
     );
 }
 
-function ComparisonStrip() {
+function ComparisonStrip({ billing }: { billing: Billing }) {
     return (
         <div className="grid items-center gap-6 rounded-[28px] border border-line-subtle bg-white p-5 shadow-[0_10px_30px_#0b2e4e0d] md:p-6 lg:grid-cols-2 lg:gap-10">
             <div className="flex flex-col gap-2 px-1 pt-2 md:px-5 lg:border-r lg:border-line-subtle lg:py-1">
@@ -138,8 +141,12 @@ function ComparisonStrip() {
                 </p>
             </div>
             <div className="flex flex-col gap-1 rounded-[22px] border-2 border-brand-teal/50 bg-brand-navy px-6 py-5 md:px-9 md:py-6">
-                <p className="text-[21px] font-bold leading-[28px] tracking-[-0.02em] text-white md:text-[24px] md:leading-[30px]">
-                    Slayt Family · <span className="whitespace-nowrap text-brand-teal">25¢ a day</span>
+                <p className="text-[21px] font-bold leading-[28px] tracking-[-0.02em] text-white md:text-[22px] md:leading-[30px]">
+                    Slayt Family ·{" "}
+                    <span className="whitespace-nowrap text-brand-teal">
+                        {billing === "yearly" ? "25¢" : "30¢"} a day
+                    </span>{" "}
+                    on the {billing} plan
                 </p>
                 <p className="text-[16px] font-medium leading-[24px] text-white md:text-[17px]">
                     Less than one takeaway coffee a week.
@@ -244,6 +251,7 @@ function PlanCard({ plan, billing }: { plan: Plan; billing: Billing }) {
                     <GetAppButton
                         side="top"
                         placement="pricing"
+                        popoverTitle={plan.ctaPopoverTitle}
                         className={cn("h-11 w-full text-white", featured ? "bg-brand-blue" : "bg-brand-navy")}
                     >
                         {plan.cta}
@@ -286,7 +294,7 @@ export default function PricingPlans() {
             </div>
 
             <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-8 pt-10 md:gap-12 md:pt-12">
-                <ComparisonStrip />
+                <ComparisonStrip billing={billing} />
                 <ul className="grid gap-6 lg:grid-cols-3">
                     {plans.map((plan) => (
                         <PlanCard key={plan.name} plan={plan} billing={billing} />
