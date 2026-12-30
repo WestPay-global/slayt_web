@@ -6,7 +6,7 @@ const steps = [
     {
         n: "01",
         title: "Assign tasks once",
-        body: "Set chores and routines one time, then let the routine run.",
+        body: "Set Missions and routines one time, then let the routine run.",
         screen: "/home/screen-parent-home.png",
         alt: "Slayt parent home screen showing kids’ points and pending approvals",
         bg: "bg-surface-tint-blue",
@@ -16,7 +16,7 @@ const steps = [
         title: "Kids check them off",
         body: "Your child ticks tasks off in their own themed app.",
         screen: "/home/screen-child-home.png",
-        alt: "Slayt child home screen with a streak mission and today’s chores",
+        alt: "Slayt child home screen with a streak mission and today’s Missions",
         bg: "bg-surface-tint-teal",
     },
     {
@@ -24,7 +24,7 @@ const steps = [
         title: "Points become rewards you choose",
         body: "Approve the work and points turn into rewards you pick.",
         screen: "/home/screen-family.png",
-        alt: "Slayt family system screen listing default chores and rewards",
+        alt: "Slayt family system screen listing default Missions and rewards",
         bg: "bg-surface-tint-blue",
     },
 ];

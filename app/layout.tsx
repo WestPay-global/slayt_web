@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Smooch } from "next/font/google";
 import Analytics from "@/components/analytics/analytics";
+import LiveChat from "@/components/analytics/live-chat";
 import ScrollToTop from "@/components/scroll-to-top";
 import { GA4_ID } from "@/lib/analytics";
 import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/links";
@@ -79,7 +80,7 @@ const jsonLd = {
             url: "https://theslayt.com",
             logo: "https://theslayt.com/icon.png",
             sameAs: [
-                "https://www.instagram.com/slayt3131",
+                "https://www.instagram.com/theslaytfamily/",
                 "https://www.tiktok.com/@theslayt",
                 "https://www.facebook.com/share/1AU1cNY8DH/",
                 APP_STORE_URL,
@@ -127,6 +128,7 @@ export default function RootLayout({
                 <Analytics />
                 <ScrollToTop />
                 {children}
+                <LiveChat />
             </body>
         </html>
     );
